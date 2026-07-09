@@ -6,8 +6,8 @@ import os, sys, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-# 读共享 BANNED 权威源（skills/_shared/banned-words.txt）
-_SHARED = os.path.join(os.path.dirname(HERE), "_shared", "banned-words.txt")
+# 读发布版 BANNED 权威源（仓库根 banned-words.txt）
+_SHARED = os.path.join(os.path.dirname(HERE), "banned-words.txt")
 try:
     BANNED = [l.strip() for l in open(_SHARED, encoding="utf-8") if l.strip()]
 except FileNotFoundError:

@@ -255,10 +255,10 @@ HAIRS = [
 ]
 
 # ===================== 抖音合规（精确短语白名单式） =====================
-# 优先读共享权威源 skills/_shared/banned-words.txt（与迁移01 共用，单一源防漂移）
+# 优先读发布版根目录 banned-words.txt（独立权威源，单一源防漂移）
 # 读不到时回退内联，保证脚本仍可独立运行
 import sys as _sys, os as _os
-_SHARED_BANNED = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "_shared", "banned-words.txt")
+_SHARED_BANNED = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "banned-words.txt")
 def _load_banned():
     try:
         with open(_SHARED_BANNED, encoding="utf-8") as _f:
