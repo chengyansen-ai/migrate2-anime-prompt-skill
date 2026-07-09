@@ -1,42 +1,42 @@
-# 迁移2 · 动漫角色提示词工程技能
+# 动漫角色提示词工程技能 · Anime Character Prompt Engineering
 
-> 一套面向 **ComfyUI（Krea2 模型）** 的动漫 / 二次元角色全身人像提示词工程体系：中文 6 段式模板 + Danbooru 标签 + 千条级批量生成器 + 平台合规边界。也可作为 WorkBuddy `skills/` 技能直接调用。
+> 一套面向 **ComfyUI（Krea2 模型）** 的动漫 / 二次元角色全身人像提示词工程体系：中文 6 段式模板 + Danbooru 标签 + 千条级批量生成器 + 平台合规边界。开箱即用，帮你稳定产出「垂直全身 + 鞋履入镜」的动作迁移源图，以及高质感的角色设定图。
 
-[![Version](https://img.shields.io/badge/version-v1.6.1-blue)](https://github.com)
+[![Version](https://img.shields.io/badge/version-v1.6.1-blue)](https://github.com/chengyansen-ai/migrate2-anime-prompt-skill)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org)
 [![Platform: ComfyUI](https://img.shields.io/badge/platform-ComfyUI%20%2F%20Krea2-orange)](https://www.comfy.org)
+[![Prompts: CC0](https://img.shields.io/badge/prompts-CC0_public_domain-blueviolet)](LICENSE)
 
 ---
 
-## 📑 目录
+## 🌟 为什么需要它
 
-- [✨ 特性](#-特性)
-- [🎯 定位与适用人群](#-定位与适用人群)
-- [📐 核心：6 段式提示词模板](#-核心6-段式提示词模板)
-- [⚡ 快速开始（批量生成器）](#-快速开始批量生成器)
-- [🗂️ 仓库结构](#-仓库结构)
-- [🛡️ 平台内容合规边界](#-平台内容合规边界)
-- [📚 参考资料](#-参考资料)
-- [🤝 贡献](#-贡献)
-- [📄 许可证](#-许可证)
-- [🔗 参考与致谢](#-参考与致谢)
+画动漫全身像时，你大概率遇到过这些坑：
+
+- **切脚 / 鞋履不入镜** → 动作迁移时骨架识别失败，图生视频人物漂移
+- **头身比崩坏**（大头小身）→ 出图「一眼 AI」
+- **提示词散乱** → 每次从零写，风格不统一、协调度低
+- **平台合规踩雷** → 二次元软色情红线、AI 标识漏打被限流
+
+本技能用**结构化模板 + 硬约束 + 批量生成器**一次性解决：把「人物设定 → 服装 → 鞋履 → 动作姿态 → 背景 → 画风锁定」拆成 6 段，并用可量化的动作迁移铁律兜底，让每张图都满足「垂直全身 + 鞋履入镜 + 头≤25% + 腿≥65%」。
 
 ---
 
 ## ✨ 特性
 
-- **中文 6 段式模板**：人物设定 → 服装 → 鞋履 → 动作姿态 → 背景 → 画风锁定，结构清晰、可直接出图。
-- **Danbooru 标签融合**：在自由描述之外，提供标准标签写法，兼顾可读性与模型理解。
+- **中文 6 段式模板**：结构清晰、可直接出图，告别散装提示词。
+- **Danbooru 标签融合**：在自由描述之外提供标准标签写法，兼顾可读性与模型理解。
 - **千条级批量生成器**：`scripts/gen_anime_v1.py` 一键生成 1000 条协调、唯一的动作迁移源图提示词，内置抖音 BANNED 精确短语校验。
 - **动作迁移硬约束**：锁定「垂直全身 + 鞋履入镜 + 头≤25% + 腿≥65%」等硬指标，确保图生视频骨架可识别。
 - **平台合规内置**：`references/平台内容边界.md` 覆盖 AI 标识、二次元软色情红线、四平台审核差异与发布自检清单。
-- **双形态输出**：`纯展示版` + `动作迁移版` 一键切换，附 5 条模型路线对比与 Krea2 实测分级。
+- **双形态输出**：`纯展示版` + `动作迁移版` 一键切换，附多模型路线对比与实测分级。
 - **自测脚本**：`scripts/selftest.py` 改动后一键跑生成 + 合规校验，输出 OK/WARN。
+- **丰富语料库**：内置国风仙侠、游戏服装多样性、背景多样性、Danbooru 标签定义等 10 份参考资料。
 
 ---
 
-## 🎯 定位与适用人群
+## 🎯 适用场景
 
 | 你想做 | 本技能能否帮上 |
 |---|---|
@@ -44,7 +44,7 @@
 | 做舞蹈 / 姿势动作迁移源图（图生视频） | ✅ 动作迁移版专为此设计 |
 | 国风 / 玄幻 / 游戏角色创作 | ✅ 内置国风素材库、游戏服装库 |
 | 纯绘画 / 线稿 / 非 ComfyUI 出图 | ⚠️ 模板可借鉴，但参数（CFG=1、Krea2 流水线）需自行适配 |
-| 真人写实人像 | ❌ 请改用「迁移01」写实技能 |
+| 真人写实人像 | ❌ 本技能专注动漫 / 二次元风格；真人写实需求请使用通用写实提示词方案 |
 
 ---
 
@@ -74,15 +74,16 @@
 
 ## ⚡ 快速开始（批量生成器）
 
-要求 Python 3.10+。
+要求 Python 3.10+（生成器仅用标准库，无需安装第三方包）。
 
 ```bash
-# 1. 创建虚拟环境（可选但推荐）
+# 1. 克隆仓库
+git clone https://github.com/chengyansen-ai/migrate2-anime-prompt-skill.git
+cd migrate2-anime-prompt-skill
+
+# 2. （可选）创建虚拟环境
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 2. 安装依赖（仅标准库，无需第三方包）
-#    生成器只用标准库，无需 pip install
 
 # 3. 生成 20 条试跑（调试用）
 python scripts/gen_anime_v1.py 20
@@ -94,7 +95,25 @@ python scripts/gen_anime_v1.py 1000
 python scripts/selftest.py
 ```
 
-输出落在 `scripts/output/`（已被 `.gitignore` 忽略，属运行时产物）。
+输出落在 `scripts/output/`（已被 `.gitignore` 忽略，属运行时产物，不会污染仓库）。
+
+作为 WorkBuddy 技能使用时，将本仓库整个目录放入 WorkBuddy 的 `skills/` 目录即可直接调用。
+
+---
+
+## 🖼️ 示例画廊
+
+`examples/example_prompts.md` 提供了 3 条可直接复制的完整提示词（国风仙侠 / 赛博朋克 / 和风巫女），均满足动作迁移硬约束并通过合规校验。节选如下：
+
+**国风仙侠（动作迁移版）**
+```
+1girl, slender figure, long black hair with silver hairpin, purple eyes, delicate features.
+Hanfu: floor-length lavender silk robe with cloud embroidery, wide sleeves, high waist.
+Footwear: ivory flat silk slippers with cloud embroidery, fully visible at bottom of frame.
+standing, full-body, feet together, arms at sides, looking at viewer, no extra motion.
+Background: mountain lake at dawn, mist over water, pine-covered peaks, soft morning light.
+anime style, cel shading, masterpiece, best quality, clean lineart.
+```
 
 ---
 
@@ -104,7 +123,7 @@ python scripts/selftest.py
 migrate2-anime-prompt-skill/
 ├─ README.md                  # 本文件（通用说明）
 ├─ SKILL.md                   # WorkBuddy 技能本体（可直接放入 skills/ 使用）
-├─ LICENSE                    # MIT（代码 / 脚本）
+├─ LICENSE                    # MIT（代码 / 脚本）+ CC0（提示词语料）
 ├─ .gitignore
 ├─ scripts/
 │  ├─ gen_anime_v1.py         # 千条级批量生成器（标准库，无第三方依赖）
@@ -149,16 +168,16 @@ migrate2-anime-prompt-skill/
 
 ---
 
-## 🤝 贡献
+## 🤝 贡献与社区
 
-欢迎提 Issue / PR：
+欢迎使用、Star、提 Issue 和 Pull Request！
 
 1. Fork 本仓库
 2. 新建分支 `feat/your-feature`
-3. 提交更改（提示词 / 参考资料用 CC0 许可贡献）
+3. 提交更改（提示词 / 参考资料以 CC0 许可贡献）
 4. 发起 Pull Request
 
-请确保新增提示词**通过合规校验**，且不破坏「动作迁移硬约束」。
+请确保新增提示词**通过合规校验**，且不破坏「动作迁移硬约束」。也欢迎补充更多风格预设、国风 / 游戏素材，或分享你的出图实测。
 
 ---
 
@@ -177,4 +196,4 @@ migrate2-anime-prompt-skill/
 
 ---
 
-<p align="center">Made with ❤️ for the AI art & ComfyUI community</p>
+<p align="center">Made with ❤️ for the AI art & ComfyUI community · Star ⭐ if it helps you!</p>

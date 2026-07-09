@@ -1,22 +1,22 @@
 ---
-name: 迁移2
-version: "1.6.0"
+name: anime-prompt-skill
+version: "1.6.1"
 description: 动漫/二次元角色全身人像提示词设计技能，专为舞蹈动作迁移（垂直站姿+鞋履入镜）、国风玄幻角色创作、ComfyUI动漫模型出图定制。**支持纯展示版 + 动作迁移版双输出** + **5条模型路线对比** + **100张Krea2批量实测迁移分级（v1.4新增）**。数据来源：Danbooru 标签体系（抓取自 20+ 标签词条定义）、日本全身立ち絵専用サイト2件（20+站姿变体+防切法）、全球动漫提示词指南（EN 3篇 + CN 4篇 + JP 2篇 + KR覆盖确认）、国风玄幻词库、100张Krea2批量出图实测（2026-07-08）、**国风素材库（国内平台爬取·2026-07-08：触站AI/百度百科/知乎/搜狐/王者荣耀/哪吒，覆盖背景·服装·饰品·颜色·材质·靴鞋六维度）**。**游戏服装多样性库（国内50款流行手游/网游爬取·2026-07-08）：二次元/国风/乙女三大类女角色服装原型全集（水手服/哥特/旗袍/巫女/机甲/女仆/汉服/泳装等），突破"只会写实常服"局限**。
-display_name: "迁移2·动漫角色提示词"
-display_name_en: "Migration 02 Anime Prompt Master"
+display_name: "动漫角色提示词工程技能"
+display_name_en: "Anime Character Prompt Master"
 description_zh: "专为ComfyUI动漫角色生成与动作迁移舞蹈视频定制的二次元提示词工程库。提供动漫段式模板、Danbooru词库映射表、国风玄幻角色词库、5条模型路线对比（Krea2/SDXL动漫系/Flux+动漫LoRA/Anima 20B/WAN视频）、双版本输出。"
 description_en: "Anime character prompt engineering skill for ComfyUI anime generation and motion-migration dance videos."
 visibility: "public"
 agent_created: true
 ---
 
-# 迁移2（Migration 02）· 动漫角色提示词
+# 动漫角色提示词工程技能（Anime Character Prompt Engineering）
 
-本技能针对 ComfyUI **动漫/二次元风格**角色全身人像生成（Krea2 Turbo / NovaI / NovelAI / SD动漫系），同时支持**舞蹈动作迁移源图**（垂直站姿+鞋履入镜）——后者参考迁移01 的全身铁律，但适配动漫风格特性。
+本技能针对 ComfyUI **动漫/二次元风格**角色全身人像生成（Krea2 Turbo / NovaI / NovelAI / SD动漫系），同时支持**舞蹈动作迁移源图**（垂直站姿+鞋履入镜）——后者参考写实人像技能 的全身铁律，但适配动漫风格特性。
 
-> **🎯 方向锁定（最高优先级·默认约束）**：本技能 **默认生成「动漫 / 二次元风格」提示词**（cel shading / 二次元画风，非真实摄影）。主人已明确：调用本技能即默认指向「动漫/二次元」方向，无需每次确认"写实还是动漫"。任何偏离二次元（如要写实风）必须主人显式提出。
+> **🎯 方向锁定（最高优先级·默认约束）**：本技能 **默认生成「动漫 / 二次元风格」提示词**（cel shading / 二次元画风，非真实摄影）。用户已明确：调用本技能即默认指向「动漫/二次元」方向，无需每次确认"写实还是动漫"。任何偏离二次元（如要写实风）必须用户显式提出。
 
-> **🔥 漂亮配方铁律（主人实测验证·最高优先级）**：Krea2 Turbo 出**最美动漫图**的参数 = `krea2_turbo_fp8_scaled` + `qwen3vl_4b` CLIP + `qwen_image_vae` VAE + **CFG=1.0** + 采样器 `res_2s / linear_quadratic / 8步` + `ModelSamplingAuraFlow=5` + 分辨率 **704×1408（纵向0.5幅）**。该配方由主人用 `生图-01.json` 工作流出图验证，头身比自然（1:6~1:7）、服装审美高级、鞋履完整入镜。
+> **🔥 漂亮配方铁律（用户实测验证·最高优先级）**：Krea2 Turbo 出**最美动漫图**的参数 = `krea2_turbo_fp8_scaled` + `qwen3vl_4b` CLIP + `qwen_image_vae` VAE + **CFG=1.0** + 采样器 `res_2s / linear_quadratic / 8步` + `ModelSamplingAuraFlow=5` + 分辨率 **704×1408（纵向0.5幅）**。该配方由用户用 `生图-01.json` 工作流出图验证，头身比自然（1:6~1:7）、服装审美高级、鞋履完整入镜。
 
 ## 数据源
 
@@ -37,9 +37,9 @@ agent_created: true
 - 用户要"动漫全身像""二次元角色设计""国风仙侠动漫人物"
 - 用户要带**东方神龙/玄幻龙/兽耳/异色瞳**等幻想元素的角色
 
-## 核心差异（vs 迁移01）
+## 核心差异（vs 写实人像技能）
 
-| 维度 | 迁移01（写实人像） | 迁移2（动漫角色） |
+| 维度 | 写实人像技能（写实人像） | 本技能（动漫角色） |
 |------|-----------------|-----------------|
 | 画风 | 写实摄影 / 无AI痕迹 | 二次元 / 赛璐璐 / 厚涂 / 3D国漫 |
 | 段式模板 | 9段（重面容/妆容/身材真实感） | 6段（重画风/标签/丹书语） |
@@ -241,7 +241,7 @@ head and feet centered with margin above and below,
 > 这套8词模板由日本 `tbs283blog.com` 验证为最优全身配方，可显著降低"足元切れ"（脚被裁切）概率。
 
 ### 动作迁移硬性约束 CHECK LIST（走路线B 必须逐条满足）
-> 通用核心约束（垂直站姿/鞋履入镜/头≤25%/腿≥65%/无畸变/T-pose/纵横比）的**唯一权威源**见 **`skills/_shared/motion-migration-constraints.md`**（与迁移01 共用，改此一处即两技能同步）。以下为动漫版落实 + 日本8词补充：
+> 通用核心约束（垂直站姿/鞋履入镜/头≤25%/腿≥65%/无畸变/T-pose/纵横比）的**唯一权威源**见 **`skills/_shared/motion-migration-constraints.md`**（与写实人像技能 共用，改此一处即两技能同步）。以下为动漫版落实 + 日本8词补充：
 
 - [ ] 通用核心 9 条逐条满足（见共享文件「一、通用核心约束」）
 - [ ] **日本8词防切：** `standing, full-body shot, feet fully visible, no cropping at the feet, shoes clearly shown, visible ground below the feet, feet not touching bottom edge, shot with room to breathe`
@@ -262,7 +262,7 @@ head and feet centered with margin above and below,
 
 ## 迁移底图背景选择（动作迁移专用 · 必读）
 
-> 主人确认：**生成的图直接就是迁移用到的底图**。背景选错会导致姿态/轮廓难分离、骨架识别失败。完整库见 `references/背景多样性库.md` 与 `references/服装×背景联合索引.md`。
+> 用户确认：**生成的图直接就是迁移用到的底图**。背景选错会导致姿态/轮廓难分离、骨架识别失败。完整库见 `references/背景多样性库.md` 与 `references/服装×背景联合索引.md`。
 
 ### 安全度铁律
 - 🟢 安全（纯色/渐变/虚化/留白/单一室内）→ **迁移底图默认**
@@ -327,7 +327,7 @@ head and feet centered with margin above and below,
 |---------|---------|------|---------|
 | **Krea2 / Z-Image 动漫** | `qwen3vl_4b (type=krea2)` | Krea2专用长文本CLIP，中文友好 | 非标准Qwen3-VL，务必选type=krea2 |
 | **SDXL动漫系(NoobAI/Animagine)** | 双CLIP: `open_clip_vit_bigg`+`clip_vit_l` | NAI标准方式 | 长提示词需LongCLIP，否则77 token截断 |
-| **Flux.2 Klein + 动漫LoRA** | `qwen3_8b` (已有Qwen3-8B) | 保留主人现有Flux工作流 | 无需改CLIP，直接加动漫LoRA |
+| **Flux.2 Klein + 动漫LoRA** | `qwen3_8b` (已有Qwen3-8B) | 保留用户现有Flux工作流 | 无需改CLIP，直接加动漫LoRA |
 | **Anima 20B** | 随模型自带的专用CLIP | 安装即用 | 参照模型官方推荐 |
 | **WAN 2.2 图生视频** | 随视频管线自带 | 无需额外CLIP | 源图做好后直接跑视频 |
 
@@ -340,7 +340,7 @@ head and feet centered with margin above and below,
 
 ## LoRA接入方案（动漫角色版）
 
-### 当主人要用角色LoRA（如 cys001/cheng002）跑动漫图时：
+### 当用户要用角色LoRA（如 cys001/cheng002）跑动漫图时：
 
 **方案A：直接在Krea2链路上接入**
 - 启用 `enable_lora? = true`
@@ -530,7 +530,7 @@ head and feet centered with margin above and below,
 
 ## 工作流适配与模型选型（5条路线对比）
 
-> ⚠️ 主人当前不确定 Krea2 是否适合动漫，本节提供 5 条可选模型路线的对比和推荐。
+> ⚠️ 用户当前不确定 Krea2 是否适合动漫，本节提供 5 条可选模型路线的对比和推荐。
 
 ### 5条模型路线速览
 
@@ -544,10 +544,10 @@ head and feet centered with margin above and below,
 
 ### 推荐策略
 
-**主人情况**：RTX 5090 32GB 全路线可跑 · ComfyUI-aki-v3 已部署 · Krea2/Z-Image/Flux/WAN 已安装 · 最终产出是舞蹈视频
+**用户情况**：RTX 5090 32GB 全路线可跑 · ComfyUI-aki-v3 已部署 · Krea2/Z-Image/Flux/WAN 已安装 · 最终产出是舞蹈视频
 
 **建议顺序**：
-1. **先用路线A（Krea2）按迁移2提示词跑3-5张** → 检验提示词结构和出图方向，走通最快
+1. **先用路线A（Krea2）按本技能提示词跑3-5张** → 检验提示词结构和出图方向，走通最快
 2. 如果觉得动漫感不够纯（Krea2 偏向半写实/Disney风）→ **下路线B：Animagine XL 或 NoobAI**（纯日系二次元）
 3. 如果追求极致品质 → **下路线D：Anima 20B**（专门为动漫优化）
 4. 路线C（Flux+动漫LoRA）作为"写实×动漫"混搭后备
@@ -555,7 +555,7 @@ head and feet centered with margin above and below,
 
 ### 各路线详细参数
 
-#### 路线A：Krea2 Turbo（已部署，立即可用 · 主人当前主用引擎）
+#### 路线A：Krea2 Turbo（已部署，立即可用 · 用户当前主用引擎）
 
 > **以下为 `生图-01.json` 实测验证的最高美学参数**（出最美图的配方）：
 
@@ -564,12 +564,12 @@ head and feet centered with margin above and below,
 - **VAE**：`qwen_image_vae.safetensors`
 - **CFG**：**1.0**
 - **Steps**：**8**（Turbo 8步足矣）
-- **Sampler**：**`res_2s` / Scheduler `linear_quadratic`**（非 DPM++，主人实测这个最稳最漂亮）
+- **Sampler**：**`res_2s` / Scheduler `linear_quadratic`**（非 DPM++，用户实测这个最稳最漂亮）
 - **ModelSampling**：**`ModelSamplingAuraFlow=5`**（必须加，控 AuraFlow 采样曲线）
 - **分辨率**：**704×1408（纵向 0.5 幅，竖长全身）**——纵向全身比 1:1 方形好太多，不切脚
 - **提示词**：整体角色叙事 + 中文场景氛围 + 英文括号标签混合（详见「漂亮提示词写法」）
 - 长篇直接写无需LongCLIP
-- **RAW 模式**参数（CFG/负向等）由主人自行调试，本技能不再内置。
+- **RAW 模式**参数（CFG/负向等）由用户自行调试，本技能不再内置。
 
 #### 路线B：SDXL动漫系（推荐下载：NoobAI / Animagine XL）
 - CLIP：双CLIP（`CLIP-ViT-bigG` + `CLIP-ViT-L`）
@@ -580,24 +580,24 @@ head and feet centered with margin above and below,
 - 需要LongCLIP或缩减tag数
 - ✅ **日式二次元感最纯正**，最适合国风玄幻
 
-#### 路线C：Flux.2 Klein + 动漫LoRA（主人已有Flux底模）
+#### 路线C：Flux.2 Klein + 动漫LoRA（用户已有Flux底模）
 - CLIP：`qwen3_8b.safetensors`（已有）
 - CFG：3.0~5.0
 - Steps：25-30
 - 需额外下载：动漫风格LoRA（如 anime_lineart, anime_style）
 - 效果：高品质但偏"写实+动漫"混搭，适合"真实系角色+动漫背景"
-- 提示词格式同迁移2 中文段式
+- 提示词格式同本技能 中文段式
 
 #### 路线D：Anima 20B（纯动漫专模，推荐下载）
 - 来源：Anima 官方 / HuggingFace
 - CLIP：随模型自带的专用CLIP
 - Steps：8-50（可调）
 - 特点：专门为二次元动漫训练，20B参数，日式纯度极高
-- 注意：模型较大(20B)，但主人5090无压力
+- 注意：模型较大(20B)，但用户5090无压力
 
 #### 路线E：WAN 2.2 图生视频（已有，最终输出接入）
 - 同迁移1 的 WAN 链路
-- 动作迁移使用 SCAIL-2 + BlockSwap=15（主人已验证稳定）
+- 动作迁移使用 SCAIL-2 + BlockSwap=15（用户已验证稳定）
 - 源图用路线A/B/C/D任一种产出
 
 ### 通用提示词写法要点（所有路线通用）
@@ -609,9 +609,9 @@ head and feet centered with margin above and below,
 
 ---
 
-## 漂亮提示词写法（主人最高美学配方 · 2026-07-08）
+## 漂亮提示词写法（用户最高美学配方 · 2026-07-08）
 
-> **这节是主人用 `生图-01.json` + `krea2_turbo` + CFG=1 + 无负向 出最美图的写法总结**。核心理念：**把角色当成一个有气质的完整人去描述，而不是列清单**。模型在 CFG=1 自由模式下会自己组织审美，你给的"整体叙事+氛围"越自然，图越漂亮。
+> **这节是用户用 `生图-01.json` + `krea2_turbo` + CFG=1 + 无负向 出最美图的写法总结**。核心理念：**把角色当成一个有气质的完整人去描述，而不是列清单**。模型在 CFG=1 自由模式下会自己组织审美，你给的"整体叙事+氛围"越自然，图越漂亮。
 
 ### 公式结构（6段式·自然叙事版）
 
@@ -639,7 +639,7 @@ head and feet centered with margin above and below,
 | 头身比 | 靠 tag 硬压 → 易畸形 | 自然叙事 + 全身描述 → 模型自控 1:6~1:7 |
 | 背景 | `simple_background` 干背景 | 有氛围的场景（云海/花田）+ 前景虚化画框 |
 
-### 主人美图实例拆解（银白发·青绿鹿角冠·改良旗袍·绣花鞋踩水·云海）
+### 用户美图实例拆解（银白发·青绿鹿角冠·改良旗袍·绣花鞋踩水·云海）
 
 该图用的就是上述公式：整体叙事（仙气少女）+ 赛璐璐柔光 + 银白青绿渐变发 + 鹿角冠 + 改良旗袍高开叉 + 白纱披帛 + 银饰腰带 + 青绿绣花鞋踩水 + 云海倒影丁达尔光 + 鱼群水珠。证明公式有效。
 
@@ -689,9 +689,9 @@ head and feet centered with margin above and below,
 3. **取词库**：查上方 Danbooru 映射表、国风词库、色系签名词填入段3/段4/段6
 4. **填模板**：6段按需填充。段3/段4 用词库精准替换，段6 画质 tag 标准化套用
 5. **套约束**：动作迁移 → 跑 CHECK LIST（头身比/鞋履/无畸变靠正向描述引导，不加负向）
-6. **负向提示词**：不使用（主人已弃用）。画风防写实漂移靠段2 画风签名（`anime coloring, cel shading`）；头身比/鞋履靠描述引导 + 动作迁移 CHECK LIST 承担
-7. **出提示词**：给主人中文段式 + Danbooru tag 列表（英文括号权重），直接可复制粘贴
-8. **迭代**：主人出图 → 反馈头身比→调段6 画质tag权重；反馈画风偏移→换段2 签名词；反馈手部→用描述引导（`long legs`/全身完整入镜）或换姿态规避，不加负向
+6. **负向提示词**：不使用（用户已弃用）。画风防写实漂移靠段2 画风签名（`anime coloring, cel shading`）；头身比/鞋履靠描述引导 + 动作迁移 CHECK LIST 承担
+7. **出提示词**：给用户中文段式 + Danbooru tag 列表（英文括号权重），直接可复制粘贴
+8. **迭代**：用户出图 → 反馈头身比→调段6 画质tag权重；反馈画风偏移→换段2 签名词；反馈手部→用描述引导（`long legs`/全身完整入镜）或换姿态规避，不加负向
 
 ---
 
@@ -764,7 +764,7 @@ head and feet centered with margin above and below,
 | 翻车点 | 表现 | 修正 |
 |--------|------|------|
 | 写实过头不像动漫 | 像3D渲染的写实图不是二次元 | 段2 加`anime coloring, flat shading` 锁定画风（负向已取消，靠画风签名防漂移） |
-| 比例失调/手部畸形 | 手指多或少/手臂过长 | 段5/段6 用描述引导（`long legs` / 全身完整入镜）；手部问题由主人调试或换姿态规避 |
+| 比例失调/手部畸形 | 手指多或少/手臂过长 | 段5/段6 用描述引导（`long legs` / 全身完整入镜）；手部问题由用户调试或换姿态规避 |
 | 画风不一致 | 线稿有粗有细/有无线混搭 | 段2 画风签名只选一个方向 |
 | 动作迁移骨架识别失败 | 鞋不在底端/四肢被服装遮挡 | 路线B 强制 CHECK LIST；服装选立体感强不堆叠的 |
 | 国风变日式 | 汉服变浴衣/疑似和服 | 段4 尽量用 Danbooru 国风汉服词，避免日式混淆 |
@@ -776,4 +776,4 @@ head and feet centered with margin above and below,
 ## 版本历史
 
 - **v1.6.1**（2026-07-09）：平台合规拆分——经核实真人/二次元边界不同（肖像权属真人专属、二次元软色情/loli 属动漫专属），**不合并**。通用基线抽到 `skills/_shared/平台合规通用.md`；本技能 `references/平台内容边界.md` 改为**二次元专属版**（补二次元软色情整治[人民网2026-05-31] / loli未成年人[拟人化互动新规2026-07] / 虚拟角色IP / 动漫暴露宽容度），并同步更新正文 3 处引用指向 _shared 通用基线。
-- **v1.6.0**（2026-07-09）：主人指令清理——① Krea2 CFG 统一锁定 1.0，删除全部 CFG=3 相关论述与验证报告中的 CFG 黄金法则表；② 彻底删除所有负向提示词内容（画质 tag 负向块 / RAW 模式备选 / 负向策略整节 / 反模式负向行 / 工作流负向步骤）；③ 去重「漂亮配方」重复内容（顶部铁律 + 通用写法要点 + 漂亮提示词写法 合并，删冗余）；④ 动作迁移铁律腿部占比统一为 ≥65%（与迁移01 对齐）；⑤ 新增千条级批量生成器 `scripts/gen_anime_v1.py` 与本章节。
+- **v1.6.0**（2026-07-09）：用户指令清理——① Krea2 CFG 统一锁定 1.0，删除全部 CFG=3 相关论述与验证报告中的 CFG 黄金法则表；② 彻底删除所有负向提示词内容（画质 tag 负向块 / RAW 模式备选 / 负向策略整节 / 反模式负向行 / 工作流负向步骤）；③ 去重「漂亮配方」重复内容（顶部铁律 + 通用写法要点 + 漂亮提示词写法 合并，删冗余）；④ 动作迁移铁律腿部占比统一为 ≥65%（与写实人像技能 对齐）；⑤ 新增千条级批量生成器 `scripts/gen_anime_v1.py` 与本章节。
