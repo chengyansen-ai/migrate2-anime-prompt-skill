@@ -1,6 +1,6 @@
 # 东方神龙·5张全身像首发示例词库
 
-本文件为「迁移2」技能的首发输出案例，适用于 Krea2 / NovaI / SD 动漫系生成动漫风格东方神龙全身人像。
+本文件为「本技能」技能的首发输出案例，适用于 Krea2 / NovaI / SD 动漫系生成动漫风格东方神龙全身人像。
 
 ---
 
@@ -142,7 +142,7 @@ watercolor style, soft lighting, detailed forest background, gentle colors, upbe
 | Steps | 8 | 28~50 | Turbo 蒸馏版，RAW 全采样 |
 | CFG Scale | 0.0~1.0 | 3.0~5.0 | Turbo 官方推荐 cfg=0 |
 | Sampler | DPM++ 2M Karras | Euler / DPM++ 2M | 动漫用 Karras 最稳 |
-| 分辨率 | 任意 1K~2K | 最高 2K | 主人竖版 1080×1920 安全 |
+| 分辨率 | 任意 1K~2K | 最高 2K | 用户竖版 1080×1920 安全 |
 | Mu (Turbo专用) | 1.15 | — | 时间步偏移，影响对比度 |
 | CLIP | qwen3vl_4b (type=krea2) | 同上 | Krea2 专用长文本 CLIP |
 | 负面词 | 生效（白玉非蒸馏） | 生效 | 非 Turbo 蒸馏则负向有效 |

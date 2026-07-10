@@ -2,7 +2,7 @@
 
 > 一套面向 **ComfyUI（Krea2 模型）** 的动漫 / 二次元角色全身人像提示词工程体系：中文 6 段式模板 + Danbooru 标签 + 千条级批量生成器 + 平台合规边界。开箱即用，帮你稳定产出「垂直全身 + 鞋履入镜」的动作迁移源图，以及高质感的角色设定图。
 
-[![Version](https://img.shields.io/badge/version-v1.6.1-blue)](https://github.com/chengyansen-ai/migrate2-anime-prompt-skill)
+[![Version](https://img.shields.io/badge/version-v1.9.0-blue)](https://github.com/chengyansen-ai/migrate2-anime-prompt-skill)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB)](https://www.python.org)
 [![Platform: ComfyUI](https://img.shields.io/badge/platform-ComfyUI%20%2F%20Krea2-orange)](https://www.comfy.org)
@@ -25,14 +25,16 @@
 
 ## ✨ 特性
 
-- **中文 6 段式模板**：结构清晰、可直接出图，告别散装提示词。
-- **Danbooru 标签融合**：在自由描述之外提供标准标签写法，兼顾可读性与模型理解。
-- **千条级批量生成器**：`scripts/gen_anime_v1.py` 一键生成 1000 条协调、唯一的动作迁移源图提示词，内置抖音 BANNED 精确短语校验。
+- **13 族角色体系**：`references/anime_big_lib.py` 内置 13 大角色家族（11 默认启用：国风仙侠 / 国漫漫剧风 / 东方龙女 / 敦煌飞天 / 现代都市 / 赛博朋克 / 九尾狐妖 / 武侠剑修 / 朱雀神女 / 暗黑魔女 / 花仙精灵；2 按需族：哥特洛丽塔 / 时尚短裙），每族独立词库，默认走中国风安全区。
+- **12 款国风游戏锚点注入**：从 50 款国内流行手游 / 网游爬取提炼，12 款国风游戏服饰锚点已注入词库，服装质感更贴近成品美术。
+- **汉服全国主数据集**：`references/hanfu_master.py` 汉服形制主数据（形制 / 朝代 / 部件），国风角色一键调用权威汉服描述。
+- **自然语言生成器 v2**：`scripts/gen_anime_v2.py` 在千条级批量之外新增自然语言驱动生成，配合 `_verify_all.py` 校验三大数据源无重复、可加载、组合器可用。
+- **中文段式模板 + Danbooru 标签融合**：结构清晰、可直接出图，兼顾可读性与模型理解。
 - **动作迁移硬约束**：锁定「垂直全身 + 鞋履入镜 + 头≤25% + 腿≥65%」等硬指标，确保图生视频骨架可识别。
 - **平台合规内置**：`references/平台内容边界.md` 覆盖 AI 标识、二次元软色情红线、四平台审核差异与发布自检清单。
-- **双形态输出**：`纯展示版` + `动作迁移版` 一键切换，附多模型路线对比与实测分级。
+- **双形态输出**：`纯展示版` + `动作迁移版` 一键切换，附 5 条模型路线对比与实测分级。
 - **自测脚本**：`scripts/selftest.py` 改动后一键跑生成 + 合规校验，输出 OK/WARN。
-- **丰富语料库**：内置国风仙侠、游戏服装多样性、背景多样性、Danbooru 标签定义等 10 份参考资料。
+- **丰富语料库**：内置 13 族核心词库、汉服主数据、游戏服装多样性、背景多样性、服装×背景联合索引、Danbooru 标签定义等参考资料。
 
 ---
 
@@ -91,7 +93,13 @@ python scripts/gen_anime_v1.py 20
 # 4. 生成全量 1000 条（默认）
 python scripts/gen_anime_v1.py 1000
 
-# 5. 运行自测（生成 + BANNED 合规校验）
+# 5. 自然语言生成器 v2（基于 13 族核心词库 + 汉服主数据）
+python scripts/gen_anime_v2.py
+
+# 6. 校验三大数据源（无重复 / 可加载 / 组合器可用）
+python references/_verify_all.py
+
+# 7. 运行自测（生成 + BANNED 合规校验）
 python scripts/selftest.py
 ```
 
@@ -125,16 +133,24 @@ migrate2-anime-prompt-skill/
 ├─ SKILL.md                   # WorkBuddy 技能本体（可直接放入 skills/ 使用）
 ├─ LICENSE                    # MIT（代码 / 脚本）+ CC0（提示词语料）
 ├─ .gitignore
+├─ banned-words.txt           # BANNED 精确短语（合规校验源，已内联）
+├─ motion-migration-constraints.md  # 动作迁移硬约束（共享权威源）
+├─ 平台合规通用.md             # 平台合规通用基线
 ├─ scripts/
 │  ├─ gen_anime_v1.py         # 千条级批量生成器（标准库，无第三方依赖）
+│  ├─ gen_anime_v2.py         # 自然语言生成器 v2（基于 13 族核心词库）
 │  └─ selftest.py             # 改动后自测：生成 + 合规校验
 ├─ references/                # 参考资料（提示词工程语料，CC0）
+│  ├─ anime_big_lib.py        # ⭐ 13 族角色核心词库（本技能核心资产）
+│  ├─ hanfu_master.py         # ⭐ 汉服全国主数据集
+│  ├─ _verify_all.py          # 三大数据源校验（无重复 / 可加载 / 组合器可用）
 │  ├─ 平台内容边界.md          # 合规红线 + 四平台差异 + 发布自检
 │  ├─ anime-style-presets.md   # 风格预设库
 │  ├─ 国风素材库.md            # 国风 / 仙侠素材
-│  ├─ 游戏服装多样性库.md
+│  ├─ 游戏服装多样性库.md      # 50 款游戏爬取 + 12 款国风游戏锚点
 │  ├─ 背景多样性库.md
 │  ├─ 服装×背景联合索引.md
+│  ├─ 爬取大纲与来源.md        # 数据来源与爬取方法说明
 │  ├─ danbooru_tag_defs.txt   # Danbooru 标签定义
 │  ├─ en_anime_guides.txt     # 英文 anime 指南
 │  ├─ dragon_fullbody_5_prompts.md
@@ -161,10 +177,34 @@ migrate2-anime-prompt-skill/
 | 文件 | 内容 |
 |---|---|
 | `SKILL.md` | 技能完整定义：模板、路线对比、铁律、反模式、自测 |
+| `references/anime_big_lib.py` | ⭐ 13 族角色核心词库（本技能核心资产） |
+| `references/hanfu_master.py` | ⭐ 汉服全国主数据集（形制 / 朝代 / 部件） |
 | `references/平台内容边界.md` | 发布侧合规（AI 标识 / 二次元软色情 / 四平台差异 / 自检清单） |
 | `references/anime-style-presets.md` | 各风格（国风 / 赛博 / 和风 / 哥特…）预设签名 |
 | `references/国风素材库.md` | 国风仙侠 / 敦煌 / 龙女素材 |
+| `references/游戏服装多样性库.md` | 50 款游戏爬取 + 12 款国风游戏锚点 |
 | `references/danbooru_tag_defs.txt` | Danbooru 标准标签 |
+
+---
+
+## 🆕 更新介绍（Changelog）
+
+### v1.9.0（本次大版本更新，v1.6.2 → v1.9.0）
+
+本次是自 v1.6.2 以来最大的一次内容升级，**核心词库首次完整开源**：
+
+- **⭐ 新增 13 族角色核心词库 `references/anime_big_lib.py`**：将角色体系从零散标签升级为 13 大家族结构化词库（11 默认启用 + 2 按需族），每族独立管理服装 / 发型 / 配色 / 背景，默认锁定中国风安全区。
+- **⭐ 新增汉服全国主数据集 `references/hanfu_master.py`**：形制 / 朝代 / 部件权威数据，国风角色一键调用。
+- **⭐ 新增自然语言生成器 `scripts/gen_anime_v2.py`**：在 v1 千条批量之外，支持自然语言驱动的角色提示词生成，直连 13 族核心词库。
+- **新增 12 款国风游戏服饰锚点**：从 50 款国内流行手游 / 网游爬取提炼，注入词库提升服装美术质感；短裙数据独立收存为「时尚短裙」按需族。
+- **新增数据源校验脚本 `references/_verify_all.py`**：一键验证三大数据源无重复、可加载、组合器可用。
+- **新增参考资料**：`服装×背景联合索引.md`、`爬取大纲与来源.md`，并补充 `游戏服装多样性库.md`。
+- **SKILL.md 大幅扩充**：从 51KB → 75KB，完善 5 条模型路线对比、漂亮配方铁律（Krea2 Turbo + CFG=1.0 实测参数）、13 族调用规则。
+- **内联共享合规依赖**：`banned-words.txt` / `motion-migration-constraints.md` / `平台合规通用.md` 内联至仓库，实现完全自包含、开箱即用。
+
+### v1.6.2
+
+- 内联 `banned-words.txt`，修复共享源路径 bug，确保脚本独立可跑。
 
 ---
 
